@@ -1,0 +1,31 @@
+{
+    "manifest_version": 3,
+    "name": "😆Detect Emotions, Select Emoji",
+    "version": "1.0",
+    "description": "Extension that recognize your expressions & suggest Emojis.",
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "tabs"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Emoji Picker",
+        "default_icon": {
+            "16": "emoji.png",
+            "32": "emoji.png",
+            "48": "emoji.png"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "extension.js"
+            ],
+            "run_at": "document_end"
+        }
+    ]
+}
