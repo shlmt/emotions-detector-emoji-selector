@@ -18,3 +18,6 @@ Using vector-based emotion matching with similarity metrics (e.g., cosine simila
 > the extension creates a seamless bridge between natural expressions and digital communication.
 > 
 > Designed for modern communication. Ideal for chats, emails, and playful productivity.
+
+---
+<img width="1672" height="941" alt="ChatGPT Image Jun 9, 2026, 10_12_53 PM" src="https://github.com/user-attachments/assets/c6d5e907-bc18-4523-ac23-4219011912e9" />
