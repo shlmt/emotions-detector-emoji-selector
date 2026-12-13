@@ -1,0 +1,51 @@
+.es-row {
+	flex-shrink: 0;
+	padding: 6px 10px 8px;
+	border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+	font-family: 'Segoe UI', Arial, sans-serif;
+	font-size: 12px;
+}
+
+.es-title {
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.es-content {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 34px;
+}
+
+.es-row button {
+	color: inherit;
+	cursor: pointer;
+	border-radius: 8px;
+}
+
+.es-emoji {
+	width: 36px;
+	height: 34px;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	font-family: 'Segoe UI Emoji', sans-serif;
+	font-size: 22px;
+}
+
+.es-emoji:hover,
+.es-emoji:focus-visible {
+	background: rgba(128, 128, 128, 0.2);
+}
+
+.es-permission {
+	padding: 6px 14px;
+	background: #ffc93c;
+	border: 0;
+	font: inherit;
+}
+
+.es-row .es-permission {
+	color: #261b45;
+}

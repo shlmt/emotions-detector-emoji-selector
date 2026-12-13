@@ -1,51 +1,42 @@
 <!DOCTYPE html>
-<html lang="he">
+<html lang="he" dir="rtl">
 	<head>
 		<meta charset="UTF-8" />
 		<title>Emoji Picker</title>
+		<link rel="stylesheet" href="popup.css" />
 		<script src="face-api.js"></script>
 		<script src="emotions-profile.js"></script>
 		<script src="emotion-detector.js"></script>
 		<script src="extension.js"></script>
-		<style>
-			body {
-				margin: 0;
-				padding: 16px;
-				font-family: Arial, sans-serif;
-				background-color: #f8f9fa;
-				color: #333;
-				width: 250px;
-			}
-
-			h1 {
-				font-size: 18px;
-				margin-bottom: 12px;
-				text-align: center;
-			}
-
-			.emoji-list {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 8px;
-				justify-content: center;
-			}
-
-			.emoji {
-				font-size: 24px;
-				cursor: pointer;
-				padding: 4px;
-				transition: transform 0.1s;
-			}
-
-			.emoji:hover {
-				transform: scale(1.3);
-			}
-		</style>
 	</head>
 	<body>
-		<h1>בחר אימוג'י</h1>
-		<div class="emoji-list" id="emojiList"></div>
-		<video id="video" width="240" height="180" autoplay muted></video>
-		<canvas id="canvas" width="640" height="480" style="display: none"></canvas>
+		<header>
+			<h1>האימוג'י שעל הפנים שלך</h1>
+			<button type="button" class="pause" id="pauseButton" aria-pressed="false" disabled>הקפאה</button>
+		</header>
+
+		<main>
+			<div class="viewfinder" id="viewfinder" data-state="loading">
+				<video id="video" width="640" height="480" autoplay muted playsinline></video>
+				<div class="overlay">
+					<p id="statusText" role="status">טוען את מודל הזיהוי…</p>
+					<button type="button" id="permissionButton" hidden>אישור גישה למצלמה</button>
+				</div>
+				<p class="mood" id="mood" hidden></p>
+			</div>
+			<canvas id="canvas" width="640" height="480" hidden></canvas>
+
+			<div class="emoji-list" id="emojiList" aria-label="אימוג'ים מוצעים">
+				<span class="slot"></span>
+				<span class="slot"></span>
+				<span class="slot"></span>
+				<span class="slot"></span>
+				<span class="slot"></span>
+			</div>
+
+			<p class="hint" id="hint" role="status">לחיצה על אימוג'י מוסיפה אותו לשדה הטקסט שבדף</p>
+		</main>
+
+		<footer>התמונה מעובדת במחשב שלך בלבד ולא נשלחת לשום מקום</footer>
 	</body>
 </html>

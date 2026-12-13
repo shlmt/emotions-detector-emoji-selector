@@ -11,11 +11,29 @@ class EmotionDetector {
 	async init() {
 		try {
 			await this.loadModels()
-			await this.startCamera()
-			this.startDetection()
 		} catch (error) {
-			console.error('Error initializing:', error)
+			console.error('Error loading models:', error)
+			setStatus('error', 'לא הצלחנו לטעון את מודל הזיהוי. כדאי לבדוק את החיבור לאינטרנט ולפתוח שוב.')
+			return
 		}
+
+		try {
+			setStatus('loading', 'מפעיל את המצלמה…')
+			await this.startCamera()
+		} catch (error) {
+			console.error('Error starting camera:', error)
+			if (error.name === 'NotAllowedError') {
+				setStatus('error', 'אין עדיין הרשאה להשתמש במצלמה')
+				ui.permissionButton.hidden = false
+			} else {
+				setStatus('error', 'לא נמצאה מצלמה זמינה. ייתכן שתוכנה אחרת משתמשת בה.')
+			}
+			return
+		}
+
+		setStatus('loading', 'מחפש את הפנים שלך…')
+		ui.pauseButton.disabled = false
+		this.startDetection()
 	}
 
 	async loadModels() {
@@ -40,7 +58,7 @@ class EmotionDetector {
 		this.video.srcObject = stream
 
 		return new Promise((resolve) => {
-			this.video.onloadedmetadata = () => {
+			this.video.onloadeddata = () => {
 				console.log('Camera started')
 				resolve()
 			}
@@ -53,7 +71,7 @@ class EmotionDetector {
 			return
 		}
 
-		console.log('Starting emotion detection (every 10 seconds)...')
+		console.log('Starting emotion detection (every 5 seconds)...')
 
 		this.detectEmotion()
 
@@ -63,6 +81,8 @@ class EmotionDetector {
 	}
 
 	async detectEmotion() {
+		if (isHoldingSuggestions()) return
+
 		try {
 			this.ctx.drawImage(this.video, 0, 0, 640, 480)
 
@@ -70,7 +90,12 @@ class EmotionDetector {
 				.detectSingleFace(this.canvas, new faceapi.TinyFaceDetectorOptions())
 				.withFaceExpressions()
 
-			if (!detection) throw 'detection is empty'
+			if (isHoldingSuggestions()) return
+
+			if (!detection) {
+				setStatus('noface', 'לא רואים פנים. כדאי להתקרב למצלמה.')
+				return
+			}
 
 			const expressions = detection.expressions
 
@@ -90,6 +115,8 @@ class EmotionDetector {
 			})
 			const emojies = getClosestEmojis(detection.expressions, 5)
 			renderEmojis(emojies)
+			setStatus('ready')
+			showMood(dominantEmotion, expressions[dominantEmotion])
 		} catch (error) {
 			console.error('Error detecting emotion:', error)
 		}

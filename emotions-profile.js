@@ -86,6 +86,14 @@ function getClosestEmojis(userEmotion, topX = 1, method = 'euclidean') {
     return dot / (Math.sqrt(normA) * Math.sqrt(normB) || 1); // מניעת חלוקה באפס
   }
 
+  // face-api משתמש בשמות surprised/fearful/disgusted
+  userEmotion = {
+    ...userEmotion,
+    surprise: userEmotion.surprised ?? userEmotion.surprise,
+    fear: userEmotion.fearful ?? userEmotion.fear,
+    disgust: userEmotion.disgusted ?? userEmotion.disgust
+  };
+
   const scored = Object.entries(emojiProfilesMap).map(([emoji, profile]) => {
     const score = method === 'cosine'
       ? 1 - cosineSimilarity(userEmotion, profile) // הופך לדיסטנס
